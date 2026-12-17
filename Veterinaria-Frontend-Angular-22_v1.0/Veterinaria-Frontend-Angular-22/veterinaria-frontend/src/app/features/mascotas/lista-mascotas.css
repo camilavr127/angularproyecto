@@ -1,0 +1,77 @@
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+}
+
+.boton-nuevo {
+  background: #2e7d32;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.boton-nuevo:hover {
+  background: #256629;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.tabla th,
+.tabla td {
+  text-align: left;
+  padding: 0.7rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla th {
+  background: #eef3f8;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.enlace {
+  color: #1a73a8;
+  text-decoration: none;
+}
+
+.enlace-peligro {
+  background: none;
+  border: none;
+  color: #c9302c;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.mensaje-error {
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  color: #a94442;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.cargando,
+.vacio {
+  background: #fff;
+  border: 1px dashed #b9c6d2;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 8px;
+}

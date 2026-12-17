@@ -1,0 +1,45 @@
+<section>
+  <div class="cabecera">
+    <h1>Dueños</h1>
+    <a class="boton-nuevo" *appSoloAdmin routerLink="/duenos/nuevo">+ Nuevo dueño</a>
+  </div>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="cargando">Cargando dueños…</p>
+  } @else if (duenos().length === 0) {
+    <p class="vacio">No hay dueños registrados.</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th class="acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (dueno of duenos(); track dueno.id) {
+          <tr appResaltar>
+            <td>{{ dueno.id }}</td>
+            <td>{{ dueno.nombre }}</td>
+            <td>{{ dueno.telefono }}</td>
+            <td>{{ dueno.email }}</td>
+            <td class="acciones">
+              <a [routerLink]="['/mascotas']" class="enlace">Mascotas</a>
+              <a *appSoloAdmin [routerLink]="['/duenos', dueno.id, 'editar']"
+                 class="enlace">Editar</a>
+              <button *appSoloAdmin type="button" class="enlace-peligro"
+                      (click)="eliminar(dueno)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

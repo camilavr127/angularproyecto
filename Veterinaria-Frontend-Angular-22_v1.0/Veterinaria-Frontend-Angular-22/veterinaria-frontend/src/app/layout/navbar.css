@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  background: #16324f;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: #fff;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.enlaces {
+  display: flex;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.enlaces a {
+  color: #cfe3f5;
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+
+.enlaces a:hover,
+.enlaces a.activo {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.usuario {
+  font-weight: 600;
+}
+
+.rol {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #4a6b8a;
+}
+
+.rol.admin {
+  background: #2e7d32;
+}
+
+.sesion button {
+  background: #d9534f;
+  border: none;
+  color: #fff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 6px;
+}
+
+.sesion button:hover {
+  background: #c9302c;
+}

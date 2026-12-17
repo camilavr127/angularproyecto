@@ -1,0 +1,49 @@
+<section>
+  <div class="cabecera">
+    <h1>Mascotas</h1>
+    <a class="boton-nuevo" *appSoloAdmin routerLink="/mascotas/nueva">+ Nueva mascota</a>
+  </div>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="cargando">Cargando mascotas…</p>
+  } @else if (mascotas().length === 0) {
+    <p class="vacio">No hay mascotas registradas.</p>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Raza</th>
+          <th>Dueño</th>
+          <th class="acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (mascota of mascotas(); track mascota.id) {
+          <tr appResaltar>
+            <td>{{ mascota.id }}</td>
+            <td>{{ mascota.nombre }}</td>
+            <td>{{ mascota.especie }}</td>
+            <td>{{ mascota.raza }}</td>
+            <td>{{ mascota.duenoNombre }}</td>
+            <td class="acciones">
+              <a [routerLink]="['/mascotas', mascota.id, 'historia']" class="enlace">
+                Historia clínica
+              </a>
+              <a *appSoloAdmin [routerLink]="['/mascotas', mascota.id, 'editar']"
+                 class="enlace">Editar</a>
+              <button *appSoloAdmin type="button" class="enlace-peligro"
+                      (click)="eliminar(mascota)">Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

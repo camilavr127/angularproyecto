@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <a class="marca" routerLink="/">Veterinaria</a>
+
+  @if (authService.autenticado()) {
+    <div class="enlaces">
+      <a routerLink="/duenos" routerLinkActive="activo">Dueños</a>
+      <a routerLink="/mascotas" routerLinkActive="activo">Mascotas</a>
+    </div>
+    <div class="sesion">
+      <span class="usuario">{{ authService.sesion()?.username }}</span>
+      <span class="rol" [class.admin]="authService.esAdmin()">
+        {{ authService.esAdmin() ? 'ADMIN' : 'USER' }}
+      </span>
+      <button type="button" (click)="logout()">Cerrar sesión</button>
+    </div>
+  } @else {
+    <div class="enlaces">
+      <a routerLink="/login" routerLinkActive="activo">Iniciar sesión</a>
+      <a routerLink="/registro" routerLinkActive="activo">Registrarse</a>
+    </div>
+  }
+</nav>

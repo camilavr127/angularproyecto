@@ -1,0 +1,57 @@
+<section class="tarjeta-formulario">
+  <h1>{{ titulo() }}</h1>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  <form #formulario="ngForm" (ngSubmit)="guardar()" novalidate>
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" [(ngModel)]="mascota.nombre"
+           required maxlength="80" #campoNombre="ngModel" />
+    @if (campoNombre.invalid && campoNombre.touched) {
+      <small class="error-campo">El nombre es obligatorio.</small>
+    }
+
+    <label for="especie">Especie</label>
+    <input id="especie" name="especie" [(ngModel)]="mascota.especie"
+           required maxlength="50" placeholder="Perro, Gato…" #campoEspecie="ngModel" />
+    @if (campoEspecie.invalid && campoEspecie.touched) {
+      <small class="error-campo">La especie es obligatoria.</small>
+    }
+
+    <label for="raza">Raza</label>
+    <input id="raza" name="raza" [(ngModel)]="mascota.raza"
+           required maxlength="80" #campoRaza="ngModel" />
+    @if (campoRaza.invalid && campoRaza.touched) {
+      <small class="error-campo">La raza es obligatoria.</small>
+    }
+
+    <label for="fechaNacimiento">Fecha de nacimiento</label>
+    <input id="fechaNacimiento" name="fechaNacimiento" type="date"
+           [(ngModel)]="mascota.fechaNacimiento" required
+           #campoFecha="ngModel" />
+    @if (campoFecha.invalid && campoFecha.touched) {
+      <small class="error-campo">La fecha es obligatoria.</small>
+    }
+
+    <label for="duenoId">Dueño</label>
+    <select id="duenoId" name="duenoId" [(ngModel)]="mascota.duenoId" required
+            #campoDueno="ngModel">
+      <option [ngValue]="0" disabled>Selecciona un dueño</option>
+      @for (dueno of duenos(); track dueno.id) {
+        <option [ngValue]="dueno.id">{{ dueno.nombre }}</option>
+      }
+    </select>
+    @if (campoDueno.invalid && campoDueno.touched) {
+      <small class="error-campo">Selecciona el dueño.</small>
+    }
+
+    <div class="botones">
+      <a class="boton-secundario" routerLink="/mascotas">Cancelar</a>
+      <button type="submit" [disabled]="formulario.invalid || cargando()">
+        {{ cargando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</section>

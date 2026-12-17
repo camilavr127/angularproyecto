@@ -1,0 +1,26 @@
+/* Estilos globales de la aplicación (CSS plano, sin preprocesadores). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f4f7fa;
+  color: #1f2d3d;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  color: #16324f;
+}
+
+a {
+  color: #1a73a8;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}

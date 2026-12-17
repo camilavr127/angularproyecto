@@ -1,0 +1,58 @@
+<section>
+  <div class="cabecera">
+    <div>
+      <h1>Historia clínica</h1>
+      @if (mascota(); as m) {
+        <p class="subtitulo">{{ m.nombre }} · {{ m.especie }} · Dueño: {{ m.duenoNombre }}</p>
+      }
+    </div>
+    <a class="boton-volver" routerLink="/mascotas">← Volver a mascotas</a>
+  </div>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="cargando">Cargando historia clínica…</p>
+  } @else if (!historia() || historia()!.consultas.length === 0) {
+    <p class="vacio">Esta mascota todavía no tiene consultas registradas.</p>
+  } @else {
+    <ol class="linea-tiempo">
+      @for (consulta of historia()!.consultas; track consulta.fecha) {
+        <li class="consulta">
+          <span class="fecha" [appFormatoFecha]="consulta.fecha"></span>
+          <h2>{{ consulta.motivo }}</h2>
+          <p><strong>Diagnóstico:</strong> {{ consulta.diagnostico }}</p>
+          <p><strong>Tratamiento:</strong> {{ consulta.tratamiento }}</p>
+        </li>
+      }
+    </ol>
+  }
+
+  @if (authService.esAdmin()) {
+    <div class="acciones-admin">
+      <button type="button" (click)="mostrarFormulario.set(!mostrarFormulario())">
+        {{ mostrarFormulario() ? 'Ocultar formulario' : '+ Registrar consulta' }}
+      </button>
+    </div>
+
+    @if (mostrarFormulario()) {
+      <form class="formulario-consulta" #formulario="ngForm"
+            (ngSubmit)="registrarConsulta()" novalidate>
+        <label for="motivo">Motivo</label>
+        <input id="motivo" name="motivo" [(ngModel)]="nuevaConsulta.motivo" required />
+
+        <label for="diagnostico">Diagnóstico</label>
+        <input id="diagnostico" name="diagnostico" [(ngModel)]="nuevaConsulta.diagnostico"
+               required />
+
+        <label for="tratamiento">Tratamiento</label>
+        <textarea id="tratamiento" name="tratamiento" rows="3"
+                  [(ngModel)]="nuevaConsulta.tratamiento" required></textarea>
+
+        <button type="submit" [disabled]="formulario.invalid">Guardar consulta</button>
+      </form>
+    }
+  }
+</section>

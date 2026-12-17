@@ -1,0 +1,123 @@
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  color: #5a6b7d;
+}
+
+.boton-volver {
+  border: 1px solid #b9c6d2;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+  color: #33475b;
+  white-space: nowrap;
+}
+
+.linea-tiempo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.consulta {
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  border-left: 4px solid #1a73a8;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.consulta h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.consulta p {
+  margin: 0.25rem 0;
+}
+
+.fecha {
+  font-size: 0.85rem;
+  color: #5a6b7d;
+}
+
+.acciones-admin {
+  margin: 1rem 0;
+}
+
+.acciones-admin button {
+  background: #2e7d32;
+  border: none;
+  color: #fff;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.formulario-consulta {
+  background: #fff;
+  border: 1px solid #dbe4ec;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 560px;
+}
+
+.formulario-consulta label {
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+
+.formulario-consulta input,
+.formulario-consulta textarea {
+  padding: 0.6rem;
+  border: 1px solid #b9c6d2;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.formulario-consulta button {
+  margin-top: 0.75rem;
+  background: #1a73a8;
+  border: none;
+  color: #fff;
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.formulario-consulta button:disabled {
+  background: #9db8c9;
+  cursor: not-allowed;
+}
+
+.mensaje-error {
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  color: #a94442;
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.cargando,
+.vacio {
+  background: #fff;
+  border: 1px dashed #b9c6d2;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 8px;
+}

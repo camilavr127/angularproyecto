@@ -1,0 +1,37 @@
+<section class="tarjeta-formulario">
+  <h1>{{ titulo() }}</h1>
+
+  @if (error()) {
+    <p class="mensaje-error" role="alert">{{ error() }}</p>
+  }
+
+  <form #formulario="ngForm" (ngSubmit)="guardar()" novalidate>
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" [(ngModel)]="dueno.nombre"
+           required maxlength="100" #campoNombre="ngModel" />
+    @if (campoNombre.invalid && campoNombre.touched) {
+      <small class="error-campo">El nombre es obligatorio.</small>
+    }
+
+    <label for="telefono">Teléfono</label>
+    <input id="telefono" name="telefono" [(ngModel)]="dueno.telefono"
+           required maxlength="30" #campoTelefono="ngModel" />
+    @if (campoTelefono.invalid && campoTelefono.touched) {
+      <small class="error-campo">El teléfono es obligatorio.</small>
+    }
+
+    <label for="email">Correo electrónico</label>
+    <input id="email" name="email" type="email" [(ngModel)]="dueno.email"
+           required email maxlength="120" #campoEmail="ngModel" />
+    @if (campoEmail.invalid && campoEmail.touched) {
+      <small class="error-campo">Ingresa un correo válido.</small>
+    }
+
+    <div class="botones">
+      <a class="boton-secundario" routerLink="/duenos">Cancelar</a>
+      <button type="submit" [disabled]="formulario.invalid || cargando()">
+        {{ cargando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,25 @@
+<section class="bienvenida">
+  <h1>Sistema de gestión veterinaria</h1>
+  <p>
+    Bienvenido, <strong>{{ authService.sesion()?.username }}</strong>.
+    Administra dueños, mascotas e historias clínicas desde este panel.
+  </p>
+
+  <div class="tarjetas">
+    <a class="tarjeta" routerLink="/duenos">
+      <h2>Dueños</h2>
+      <p>Registra y consulta a los dueños de las mascotas.</p>
+    </a>
+    <a class="tarjeta" routerLink="/mascotas">
+      <h2>Mascotas</h2>
+      <p>Administra el catálogo de mascotas atendidas.</p>
+    </a>
+  </div>
+
+  @if (!authService.esAdmin()) {
+    <p class="nota-rol">
+      Tu rol <strong>USER</strong> permite consultar la información. Las altas y
+      bajas requieren un usuario <strong>ADMIN</strong>.
+    </p>
+  }
+</section>

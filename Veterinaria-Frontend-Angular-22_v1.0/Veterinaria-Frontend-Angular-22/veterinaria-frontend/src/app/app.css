@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.contenido-principal {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
